@@ -1,0 +1,52 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[build-system]
+# Pinned: the PEP 639 metadata below (SPDX `license` string plus
+# `license-files`) is only understood by hatchling 1.27 and newer. An older
+# build backend fails on it, which would break anyone building from the sdist.
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sshd-lint"
+dynamic = ["version"]
+description = "Zero-dependency static analyzer for OpenSSH sshd_config files"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "capitan0n" }]
+keywords = ["ssh", "sshd", "security", "hardening", "linter", "static-analysis", "cis", "devsecops"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Systems Administration",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: POSIX :: BSD",
+]
+
+[project.urls]
+Homepage = "https://github.com/capitan0n/sshd-lint"
+Repository = "https://github.com/capitan0n/sshd-lint"
+Issues = "https://github.com/capitan0n/sshd-lint/issues"
+Changelog = "https://github.com/capitan0n/sshd-lint/releases"
+
+[project.scripts]
+sshd-lint = "sshd_lint:main"
+
+[tool.hatch.version]
+path = "src/sshd_lint/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sshd_lint"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
